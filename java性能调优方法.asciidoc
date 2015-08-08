@@ -181,6 +181,7 @@ linperf.sh 其实也是kill -3 命令，只是这个工具可以把你想要的�
  ____
 
 Javacore 文件还是和kill -3 的命令输出的地方一致，根据linperf.sh 文件中的描述
+
 ____
 SCRIPT_SPAN=240          # How long the whole script should take. Default=240 s
 总共运行240s
