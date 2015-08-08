@@ -153,7 +153,7 @@ TERMINATED:
    A thread that has exited is in this state.
  
 
-*** 典型案例分析：***
+***典型案例分析***
 
 如下的堆栈信息：附件
  
@@ -189,6 +189,7 @@ Weblogic 下面输出在/home/ccweb01/crm/crmlog/console_app.log 下面
 Jboss 下面输出在(待验证)下面
 假如用了nohup 启动的话，应该会输出到nohup.out下面
 获取了堆栈信息，知道当前运行的堆栈是什么，单不一定是你需要的，需要判断你是否获取到了你想要的那个时刻的堆栈。
+
 B、	脚本使用，这里介绍linperf.sh ，其他aix下面的也类似。
 linperf.sh 其实也是kill -3 命令，只是这个工具可以把你想要的堆栈信息打包，便于下载分析，也是可以定时循环获取堆栈信息，默认设置为120s ,可以修改linperh文件自己定义，JAVACORE_INTERVAL=120。如下：
 最后解压出来有如下几个文件：
@@ -221,10 +222,11 @@ visualVM是sun自带的一个强大的可视化工具，可以监控整个java�
 -Dcom.sun.management.jmxremote.port=9689 -Dcom.sun.management.jmxremote.authenticate=false -Dcom.sun.management.jmxremote.ssl=false 
   Tomcat:文件CRM96:/home/CRM96/crm/tomcat/bin/setvmargs.sh 
  文件中添加：
+
 2）	修改visualVM的运行的java程序路径：etc/visualvm.conf 文件中：
 visualvm_jdkhome="T:\tools_3rd\jdk\jdk1.6.0_75"
-3） 
-4）内存运行情况
+
+3）内存运行情况
  
 
 5）线程信息以及堆栈信息 
