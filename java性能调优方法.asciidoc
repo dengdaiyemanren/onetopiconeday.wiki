@@ -21,17 +21,17 @@ ____
 === outOfMemory产生 ===
 
 按照理论上描述outOfMemory有3类
-1）	java.lang.OutOfMemoryError：heap space或者空 (堆内存不足)
+. java.lang.OutOfMemoryError：heap space或者空 (堆内存不足)
 解释：
 最常见的一类：产生原因有
 a、堆空间确实不能满足系统的数据加载要求，设置过小，会产生溢出情况，（crm本身的配置是够了的。）
       		b、程序加载了大对象是堆空间溢出。（最常见）。
 
-2） java.lang.OutOfMemoryError: PermGen space (PermGen内存足) （和MaxPermSize 有关，假如出现这种日志，那就可以考虑直接扩展这个值的大小）。
+. java.lang.OutOfMemoryError: PermGen space (PermGen内存足) （和MaxPermSize 有关，假如出现这种日志，那就可以考虑直接扩展这个值的大小）。
 解释： 
 这个错误有时也会有，可以观察PermGen 区域的位置，是不是过大，假如过高的话适当调大MaxPermSize 参数，还不行的话需要考虑是不是应该加载了过多的包。
 
-3）java.lang.OutOfMemoryError: unable to create new native thread 线程栈不够用了，不能创建新的线程
+. java.lang.OutOfMemoryError: unable to create new native thread 线程栈不够用了，不能创建新的线程
  解释：
 遇见的概率相对较低，-Xss参数控制，查看是否存在线程死锁的情况。
 
