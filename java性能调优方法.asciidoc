@@ -1,22 +1,22 @@
-== 介绍 ==
-**yyy**
-* 性能问题产生的原因各种各样，表现症状有内存占用过大，CPU占用过高，CPU占用过低，IO占用过高。这里从工具的角度来看分析这些问题。
+== 介绍 == 
+性能问题产生的原因各种各样，表现症状有内存占用过大，CPU占用过高，CPU占用过低，IO占用过高。这里从工具的角度来看分析这些问题。
 == 内存问题 ==
 
 === 内存介绍 ===
-
 内存分为几个块：
- 
-看看crm的虚拟机配置参数：
+看看虚拟机配置参数：
+____
 Weblogic容器/home/ccweb01/crm/ccwls/bin/setDomainEnv.sh 文件中，（jboss容器，和其他容器请自己类推）
 if [  "x${SERVER_NAME}" != "xAdminServer" ];then
 MEM_ARGS="-Xms4096m -Xmx4096m -Xmn2048m -XX:MaxPermSize=1024m"
 export MEM_ARGS
 fi
+____
+
 根据目前的配置可以看到:
-1） xms(初始堆) 和xmx(最大堆) 的区域大小相等，（放对象的地方）。
-2）xmn（年轻代）为此处的大小是（eden+ 2 survivor space)，和-XX:NewSize=2048m意思是一样的。
-3）-XX:MaxPermSize=1024m 持久代最大值（静态编译代码的地方）。
+.xms(初始堆) 和xmx(最大堆) 的区域大小相等，（放对象的地方）。
+.xmn（年轻代）为此处的大小是（eden+ 2 survivor space)，和-XX:NewSize=2048m意思是一样的。
+.-XX:MaxPermSize=1024m 持久代最大值（静态编译代码的地方）。
 
 === outOfMemory产生 ===
 
@@ -211,4 +211,3 @@ http://3ms.huawei.com/hi/blog/17113_303839.html
 
 CRM sql定位工具
 http://3ms.huawei.com/hi/group/1502661/wiki_3024697.html
-
