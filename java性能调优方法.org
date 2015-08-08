@@ -168,7 +168,7 @@ TERMINATED:
 	at org.aspectj.weaver.World.resolve(World.java:250)
 直接定位到最低层的方法，这个问题有时是业务代码写得不恰当而起，有时就是底层代码的问题，像这个问题最后定位为org.aspectj.weaver 这个包使用了weakHashMap所致，而hashMap之类的map在多线程的条件下是线程不安全的，引发了死锁，这个原因可以自己去上网看看。
 
-*** 如何获取堆栈信息：***
+***如何获取堆栈信息***
 
 获取堆栈信息的方法有：
 A、	kill -3 pid 获取（现场环境使用）
