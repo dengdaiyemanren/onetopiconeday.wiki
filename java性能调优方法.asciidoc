@@ -100,7 +100,7 @@ A thread that is blocked waiting for a monitor lock
         is in this state. 
 受阻塞并且正在等待监视器锁的某一线程的线程状态。
 
- 下列情况会进入阻塞状态：
+下列情况会进入阻塞状态：
 　　1.等待某个操作的返回，例如IO操作，该操作返回之前，线程不会继续下面的代码。
 　　2.等待某个“锁”，在其他线程或程序释放这个“锁”之前，线程不会继续执行。
 　　3.等待一定的触发条件。
@@ -132,7 +132,7 @@ TERMINATED:
 结合前面的介绍，再看CPU过高的问题，主要关注runable 和blocked，time-waiting，waiting 及几个状态的线程。也要关注所持有的对象是否存在死锁问题。
 看堆栈可以看到正在执行的堆栈持有一个对象，而这个对象被多个线程期望拥有，并且这些线程blocked。
  	
- 由此大胆猜测这个执行方法存在问题：
+由此大胆猜测这个执行方法存在问题：
 "pool-7-thread-12" - Thread t@304
    java.lang.Thread.State: RUNNABLE
 	at java.util.WeakHashMap.get(WeakHashMap.java:355)
@@ -177,7 +177,7 @@ JAVACORE_INTERVAL=120    # How often javacores should be taken. Default=120s
 着重看这几个文件：
 topdasH.16432.out ，和javacore文件。（javacore文件附件，topdasH.16432.out）
 
-  topdasH.16432.out 文件会描述整个java 应用程序中最费CPU的线程id，通过这个线程ID可以在javacore文件中找到对应的线程。
+topdasH.16432.out 文件会描述整个java 应用程序中最费CPU的线程id，通过这个线程ID可以在javacore文件中找到对应的线程。
 换算关系为：topdasH.16432.out 的pid为10进制，console.log里面打印的是16进制数字。 
 （windows自带计算器可以帮你）。
  
