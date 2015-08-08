@@ -1,36 +1,43 @@
-一、	介绍
+**介绍** 
+
 性能问题产生的原因各种各样，表现症状有内存占用过大，CPU占用过高，CPU占用过低，IO占用过高。这里从工具的角度来看分析这些问题。
-二、	内存问题
-1、	内存介绍：
+
+**内存问题**
+
+***内存介绍***
+
 内存分为几个块：
  
-
 看看crm的虚拟机配置参数：
 Weblogic容器/home/ccweb01/crm/ccwls/bin/setDomainEnv.sh 文件中，（jboss容器，和其他容器请自己类推）
 if [  "x${SERVER_NAME}" != "xAdminServer" ];then
 MEM_ARGS="-Xms4096m -Xmx4096m -Xmn2048m -XX:MaxPermSize=1024m"
 export MEM_ARGS
 fi
-根据目前的配置可以看到
+根据目前的配置可以看到:
 1） xms(初始堆) 和xmx(最大堆) 的区域大小相等，（放对象的地方）。
 2）xmn（年轻代）为此处的大小是（eden+ 2 survivor space)，和-XX:NewSize=2048m意思是一样的。
 3）-XX:MaxPermSize=1024m 持久代最大值（静态编译代码的地方）。
 
-2、	outOfMemory产生：
+***outOfMemory产生***
+
 按照理论上描述outOfMemory有3类
 1）	java.lang.OutOfMemoryError：heap space或者空 (堆内存不足)
 解释：
 最常见的一类：产生原因有
 a、堆空间确实不能满足系统的数据加载要求，设置过小，会产生溢出情况，（crm本身的配置是够了的。）
       		b、程序加载了大对象是堆空间溢出。（最常见）。
+
 2） java.lang.OutOfMemoryError: PermGen space (PermGen内存足) （和MaxPermSize 有关，假如出现这种日志，那就可以考虑直接扩展这个值的大小）。
 解释： 
 这个错误有时也会有，可以观察PermGen 区域的位置，是不是过大，假如过高的话适当调大MaxPermSize 参数，还不行的话需要考虑是不是应该加载了过多的包。
+
 3）java.lang.OutOfMemoryError: unable to create new native thread 线程栈不够用了，不能创建新的线程
  解释：
 遇见的概率相对较低，-Xss参数控制，查看是否存在线程死锁的情况。
 
-3、	工具分析：
+***工具分析***
+
 1）参数设置：
 -XX:+HeapDumpOnOutOfMemoryError 
 系统在outOfMemory的时候会产生heapdump文件在/home/CRM96/crm/tomcat目录，可以用 find  . –name  “*.hprof“命令搜索。
@@ -72,13 +79,17 @@ e、打开heapdump文件：
  
 
 看占用比例，我们可以看到有个占用89.98%的线程，一层层展开，相信会找到你熟悉的代码调用路径。
-4、	其他介绍：
+
+***其他介绍***
+
 有时内存足够大，还足以达到oom的程度，我们想中间去产生个heapdump文件来分析下，怎么办呢？ 用jmap命令
 jmap -dump:file=test.hprof   pid
 可以看看jmap的帮助
 
-三、	CPU问题
-1、	产生的原因：
+**CPU问题**
+
+***产生的原因：***
+
 引用下luqi写的文档：
 造成CPU使用率过高的主要原因包括：
 A、代码中存在死循环；
@@ -142,7 +153,8 @@ TERMINATED:
    A thread that has exited is in this state.
  
 
-3）典型案例分析：
+*** 典型案例分析：***
+
 如下的堆栈信息：附件
  
 结合前面的介绍，再看CPU过高的问题，主要关注runable 和blocked，time-waiting，waiting 及几个状态的线程。也要关注所持有的对象是否存在死锁问题。
@@ -156,7 +168,8 @@ TERMINATED:
 	at org.aspectj.weaver.World.resolve(World.java:250)
 直接定位到最低层的方法，这个问题有时是业务代码写得不恰当而起，有时就是底层代码的问题，像这个问题最后定位为org.aspectj.weaver 这个包使用了weakHashMap所致，而hashMap之类的map在多线程的条件下是线程不安全的，引发了死锁，这个原因可以自己去上网看看。
 
-4）如何获取堆栈信息：
+*** 如何获取堆栈信息：***
+
 获取堆栈信息的方法有：
 A、	kill -3 pid 获取（现场环境使用）
 B、	工具获取（现场环境使用）（aixperf和linperf脚本）
@@ -218,7 +231,8 @@ visualvm_jdkhome="T:\tools_3rd\jdk\jdk1.6.0_75"
 6）CPU占用信息
  
 
-数据库问题
+**数据库问题**
+
 1、产生的原因：
 2、工具介绍：
 http://3ms.huawei.com/hi/bbs/1107417.html	
@@ -228,8 +242,4 @@ http://3ms.huawei.com/hi/blog/17113_303839.html
 CRM sql定位工具
 http://3ms.huawei.com/hi/group/1502661/wiki_3024697.html
 
-3、典型案例：
-四、	jdk问题
-1、产生的原因：
-2、工具介绍
-3、典型案例：
+
