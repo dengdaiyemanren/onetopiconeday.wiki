@@ -88,7 +88,7 @@ jmap -dump:file=test.hprof   pid
 
 **CPU问题**
 
-***产生的原因：***
+***产生的原因***
 
 引用下luqi写的文档：
 造成CPU使用率过高的主要原因包括：
