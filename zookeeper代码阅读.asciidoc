@@ -1,7 +1,7 @@
 == 数据结构 ==
 Request.java
 ----
-   public final long sessionId;
+    public final long sessionId;
 
     public final int cxid; //客户端事务ID
 
@@ -28,7 +28,7 @@ Request.java
 
 QuorumPacket类型对象：用于ZooKeeper服务器之间传递的数据包。
 ----
- private int type;
+  private int type;
   private long zxid;
   private byte[] data;
 
