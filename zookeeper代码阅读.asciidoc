@@ -31,4 +31,16 @@ QuorumPacket类型对象：用于ZooKeeper服务器之间传递的数据包。
  private int type;
   private long zxid;
   private byte[] data;
+
+数据包的数据: 
+在Leader.REQUEST中，数据依次如下： 
+Request.sessionId 
+Request.cxid 
+Request.type 
+Request.request 
+在Leader.PROPOSAL中，数据依次如下： 
+Request.hdr 
+Request.txn 
+在Leader.ACK中，为null 
+在Leader.COMMIT中，为null
 ----
