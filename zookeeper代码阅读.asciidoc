@@ -25,3 +25,10 @@ Request.java
     
     private KeeperException e;
 ----
+
+QuorumPacket类型对象：用于ZooKeeper服务器之间传递的数据包。
+----
+ private int type;
+  private long zxid;
+  private byte[] data;
+----
