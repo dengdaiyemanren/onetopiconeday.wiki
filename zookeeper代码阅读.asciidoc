@@ -3,19 +3,19 @@ Request.java
 ----
    public final long sessionId;
 
-    public final int cxid;
+    public final int cxid; //客户端事务ID
 
     public final int type;
 
     public final ByteBuffer request;
 
-    public final ServerCnxn cnxn;
+    public final ServerCnxn cnxn; //Server和Client端的连接对象
 
     public TxnHeader hdr;
 
     public Record txn;
 
-    public long zxid = -1;
+    public long zxid = -1;//ZooKeeper事务ID
 
     public final List<Id> authInfo;
 
