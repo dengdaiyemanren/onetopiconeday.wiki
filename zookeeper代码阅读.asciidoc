@@ -1,2 +1,27 @@
-org.apache.zookeeper.server.quorum.flexible
-           QuorumVerifier
+   == 数据结构 ==
+Request.java
+----
+   public final long sessionId;
+
+    public final int cxid;
+
+    public final int type;
+
+    public final ByteBuffer request;
+
+    public final ServerCnxn cnxn;
+
+    public TxnHeader hdr;
+
+    public Record txn;
+
+    public long zxid = -1;
+
+    public final List<Id> authInfo;
+
+    public final long createTime = System.currentTimeMillis();
+    
+    private Object owner;
+    
+    private KeeperException e;
+----
