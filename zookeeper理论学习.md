@@ -14,7 +14,7 @@
 **正式表述**
 ![正式表述](https://github.com/dengdaiyemanren/java/blob/master/resource/picture/zookeeper/Paxos%E6%AD%A3%E5%BC%8F%E8%A1%A8%E8%BF%B0.png)
 
-**投票过程**
+**初级协议投票过程**
 
 ![投票过程1](https://github.com/dengdaiyemanren/java/blob/master/resource/picture/zookeeper/%E6%8A%95%E7%A5%A8%E8%BF%87%E7%A8%8B1.png)
 
