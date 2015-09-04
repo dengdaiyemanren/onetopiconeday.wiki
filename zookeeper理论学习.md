@@ -11,3 +11,5 @@
 2. B2(β):β中任意两轮表决的法定人数集中，至少有一个公共的牧师成员
 3. B3(β)：β中的每一轮表决B，如果B的法定人数集合中的任何一个牧师在β中一个更小的表决中投过(赞成)票，那么β的法令与所有这些更小轮表决中的最大的那次表决的法令相同
 
+**正式表述**
+https://github.com/dengdaiyemanren/java/blob/master/resource/picture/zookeeper/Paxos%E6%AD%A3%E5%BC%8F%E8%A1%A8%E8%BF%B0.png
