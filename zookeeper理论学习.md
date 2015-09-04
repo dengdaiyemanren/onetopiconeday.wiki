@@ -19,3 +19,11 @@
 ![投票过程1](https://github.com/dengdaiyemanren/java/blob/master/resource/picture/zookeeper/%E6%8A%95%E7%A5%A8%E8%BF%87%E7%A8%8B1.png)
 
 ![投票过程2](https://github.com/dengdaiyemanren/java/blob/master/resource/picture/zookeeper/%E6%8A%95%E7%A5%A8%E8%BF%87%E7%A8%8B2.png)
+
+**基本协议投票过程**
+
+![投票过程1](https://github.com/dengdaiyemanren/java/blob/master/resource/picture/zookeeper/%E5%9F%BA%E6%9C%AC%E5%8D%8F%E8%AE%AE%E6%8A%95%E7%A5%A8%E8%BF%87%E7%A8%8B1.png)
+
+![投票过程2](https://github.com/dengdaiyemanren/java/blob/master/resource/picture/zookeeper/%E5%9F%BA%E6%9C%AC%E5%8D%8F%E8%AE%AE%E6%8A%95%E7%A5%A8%E8%BF%87%E7%A8%8B2.png)
+
+![投票过程3](https://github.com/dengdaiyemanren/java/blob/master/resource/picture/zookeeper/%E5%9F%BA%E6%9C%AC%E5%8D%8F%E8%AE%AE%E6%8A%95%E7%A5%A8%E8%BF%87%E7%A8%8B3.png)
