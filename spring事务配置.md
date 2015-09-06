@@ -1,4 +1,6 @@
-## spring事务的种类 ##
+## spring事务传播种类 ##
+
+在TransactionDefinition接口中定义了七个事务传播行为
 ____
 
 PROPAGATION_REQUIRED--支持当前事务，如果当前没有事务，就新建一个事务。这是最常见的选择。
