@@ -124,6 +124,7 @@ ____
 ![spring配置](https://github.com/dengdaiyemanren/java/blob/master/resource/picture/springTransaction/spring%E4%BA%8B%E5%8A%A1%E9%85%8D%E7%BD%AE%E7%BB%84%E5%90%88.png)
 
 >第一种方式：每个Bean都有一个代理
+
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -169,6 +170,7 @@ ____
 </beans>
 ```
 >第二种方式：所有Bean共享一个代理基类
+
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -217,6 +219,7 @@ ____
 </beans>
 ```
 >第三种方式：使用拦截器
+
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -272,6 +275,7 @@ ____
 </beans>
 ```
 >第四种方式：使用tx标签配置的拦截器
+
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -316,6 +320,7 @@ ____
 </beans>
 ```
 >第五种方式：全注解
+
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
@@ -350,6 +355,7 @@ ____
 </beans>
 ```
 >此时在DAO上需加上@Transactional注解，如下：
+
 ```
 package com.bluesky.spring.dao;
 
