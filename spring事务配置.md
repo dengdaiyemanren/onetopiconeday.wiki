@@ -117,3 +117,9 @@ ISOLATION_SERIALIZABLE 这是花费最高代价但是最可靠的事务隔离级
 >幻像读(phantom reads)：
 >这个和non-repeatable reads相似，也是同一个事务中多次读不一致的问题。但是non-repeatable reads的不一致是因为他所要取的数据>集被改变了（比如total的数据），但是phantom reads所要读的数据的不一致却不是他所要读的数据集改变，而是他的条件数据集改变。比>如Select account.id where account.name="ppgogo*",第一次读去了6个符合条件的id，第二次读取的时候，由于事务b把一个帐号的名>字由"dd"改成"ppgogo1"，结果取出来了7个数据。
 ____
+
+## spring配置类型 ##
+参考图：
+
+![spring配置](https://github.com/dengdaiyemanren/java/blob/master/resource/picture/springTransaction/spring%E4%BA%8B%E5%8A%A1%E9%85%8D%E7%BD%AE%E7%BB%84%E5%90%88.png)
+
