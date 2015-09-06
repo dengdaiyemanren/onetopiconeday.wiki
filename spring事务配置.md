@@ -10,7 +10,7 @@ PROPAGATION_SUPPORTS--支持当前事务，如果当前没有事务，就以非�
 PROPAGATION_MANDATORY--支持当前事务，如果当前没有事务，就抛出异常。
 
 PROPAGATION_REQUIRES_NEW--新建事务，如果当前存在事务，把当前事务挂起。
-
+需要使用 JtaTransactionManager作为事务管理器。
 ```
 main(){ 
   TransactionManager tm = null; 
@@ -48,10 +48,46 @@ finally{
 ```
 
 PROPAGATION_NOT_SUPPORTED--以非事务方式执行操作，如果当前存在事务，就把当前事务挂起。
+也需要使用JtaTransactionManager作为事务管理器
 
 PROPAGATION_NEVER--以非事务方式执行，如果当前存在事务，则抛出异常。
 
 PROPAGATION_NESTED--如果当前存在事务，则在嵌套事务内执行。如果当前没有事务，则进行与PROPAGATION_REQUIRED类似的操作。
+
+使用JDBC 3.0驱动时,仅仅支持DataSourceTransactionManager作为事务管理器。
+需要JDBC 驱动的java.sql.Savepoint类。有一些JTA的事务管理器实现可能也提供了同样的功能。
+使用PROPAGATION_NESTED，还需要把PlatformTransactionManager的nestedTransactionAllowed属性设为true;而 nestedTransactionAllowed属性值默认为false;
+
+```
+Java代码：
+ main(){ 
+Connection con = null; 
+Savepoint savepoint = null; 
+try{ 
+   con = getConnection(); 
+   con.setAutoCommit(false); 
+   doSomeThingA(); 
+   savepoint = con2.setSavepoint(); 
+   try{ 
+       methodB(); 
+   }catch(RuntimeException ex){ 
+      con.rollback(savepoint); 
+   } 
+   finally{ 
+     //释放资源 
+  }
+
+   doSomeThingB(); 
+   con.commit(); 
+} 
+catch(RuntimeException ex){ 
+  con.rollback(); 
+} 
+finally{ 
+   //释放资源 
+} 
+}
+```
 
 ____
 
