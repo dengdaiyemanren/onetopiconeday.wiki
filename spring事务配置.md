@@ -55,9 +55,9 @@ PROPAGATION_NEVER--以非事务方式执行，如果当前存在事务，则抛�
 
 PROPAGATION_NESTED--如果当前存在事务，则在嵌套事务内执行。如果当前没有事务，则进行与PROPAGATION_REQUIRED类似的操作。
 
-使用JDBC 3.0驱动时,仅仅支持DataSourceTransactionManager作为事务管理器。
-需要JDBC 驱动的java.sql.Savepoint类。有一些JTA的事务管理器实现可能也提供了同样的功能。
-使用PROPAGATION_NESTED，还需要把PlatformTransactionManager的nestedTransactionAllowed属性设为true;而 nestedTransactionAllowed属性值默认为false;
+>使用JDBC 3.0驱动时,仅仅支持DataSourceTransactionManager作为事务管理器。
+>需要JDBC 驱动的java.sql.Savepoint类。有一些JTA的事务管理器实现可能也提供了同样的功能。
+>使用PROPAGATION_NESTED，还需要把PlatformTransactionManager的nestedTransactionAllowed属性设为true;而 >nestedTransactionAllowed属性值默认为false;
 
 ```
 Java代码：
