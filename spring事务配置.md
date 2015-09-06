@@ -1,4 +1,4 @@
-## spring事务传播种类 ##
+## spring事务7个传播行为 ##
 
 在TransactionDefinition接口中定义了七个事务传播行为
 ____
@@ -19,7 +19,7 @@ PROPAGATION_NESTED--如果当前存在事务，则在嵌套事务内执行。如
 
 ____
 
-## spring5个隔离级别##
+## spring事务5个隔离级别##
 
 ____
 ISOLATION_DEFAULT 这是一个PlatfromTransactionManager默认的隔离级别
