@@ -12,6 +12,7 @@ PROPAGATION_MANDATORY--支持当前事务，如果当前没有事务，就抛出
 PROPAGATION_REQUIRES_NEW--新建事务，如果当前存在事务，把当前事务挂起。
 
 <
+
 main(){ 
   TransactionManager tm = null; 
 try{ 
