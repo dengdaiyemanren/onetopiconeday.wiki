@@ -5,7 +5,7 @@
 === 内存介绍 ===
 内存分为几个块：
 看看虚拟机配置参数：
-____
+—————
 Weblogic容器/home/ccweb01/crm/ccwls/bin/setDomainEnv.sh 文件中，（jboss容器，和其他容器请自己类推）
 if [  "x${SERVER_NAME}" != "xAdminServer" ];then
 MEM_ARGS="-Xms4096m -Xmx4096m -Xmn2048m -XX:MaxPermSize=1024m"
