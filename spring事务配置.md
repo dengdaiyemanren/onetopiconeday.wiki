@@ -10,9 +10,44 @@ PROPAGATION_SUPPORTS--支持当前事务，如果当前没有事务，就以非�
 PROPAGATION_MANDATORY--支持当前事务，如果当前没有事务，就抛出异常。
 
 PROPAGATION_REQUIRES_NEW--新建事务，如果当前存在事务，把当前事务挂起。
+
 ``
-java
+main(){ 
+  TransactionManager tm = null; 
+try{ 
+  //获得一个JTA事务管理器 
+    tm = getTransactionManager(); 
+    tm.begin();//开启一个新的事务 
+    Transaction ts1 = tm.getTransaction(); 
+    doSomeThing(); 
+    tm.suspend();//挂起当前事务 
+    try{ 
+      tm.begin();//重新开启第二个事务 
+      Transaction ts2 = tm.getTransaction(); 
+      methodB(); 
+      ts2.commit();//提交第二个事务 
+   } 
+  Catch(RunTimeException ex){ 
+      ts2.rollback();//回滚第二个事务 
+  } 
+  finally{ 
+     //释放资源 
+   } 
+    //methodB执行完后，复恢第一个事务 
+    tm.resume(ts1); 
+doSomeThingB(); 
+    ts1.commit();//提交第一个事务 
+} 
+catch(RunTimeException ex){ 
+   ts1.rollback();//回滚第一个事务 
+} 
+finally{ 
+   //释放资源 
+} 
+}
+
 ``
+
 PROPAGATION_NOT_SUPPORTED--以非事务方式执行操作，如果当前存在事务，就把当前事务挂起。
 
 PROPAGATION_NEVER--以非事务方式执行，如果当前存在事务，则抛出异常。
