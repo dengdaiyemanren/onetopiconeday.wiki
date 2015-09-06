@@ -119,6 +119,8 @@ ISOLATION_SERIALIZABLE 这是花费最高代价但是最可靠的事务隔离级
 ____
 
 ## spring配置类型 ##
+Spring配置文件中关于事务配置总是由三个组成部分，分别是DataSource、TransactionManager和代理机制这三部分，无论哪种配置方式，一般变化的只是代理机制这部分。DataSource、TransactionManager这两部分只是会根据数据访问方式有所变化，比如使用Hibernate进行数据访问时，DataSource实际为SessionFactory，TransactionManager的实现为HibernateTransactionManager。
+____
 参考图：
 
 ![spring配置](https://github.com/dengdaiyemanren/java/blob/master/resource/picture/springTransaction/spring%E4%BA%8B%E5%8A%A1%E9%85%8D%E7%BD%AE%E7%BB%84%E5%90%88.png)
