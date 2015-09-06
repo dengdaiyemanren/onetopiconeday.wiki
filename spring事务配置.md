@@ -10,7 +10,7 @@ PROPAGATION_SUPPORTS--支持当前事务，如果当前没有事务，就以非�
 PROPAGATION_MANDATORY--支持当前事务，如果当前没有事务，就抛出异常。
 
 PROPAGATION_REQUIRES_NEW--新建事务，如果当前存在事务，把当前事务挂起。
-需要使用 JtaTransactionManager作为事务管理器。
+>需要使用 JtaTransactionManager作为事务管理器。
 ```
 main(){ 
   TransactionManager tm = null; 
@@ -67,7 +67,7 @@ try{
    con = getConnection(); 
    con.setAutoCommit(false); 
    doSomeThingA(); 
-   savepoint = con2.setSavepoint(); 
+   savepoint = con.setSavepoint(); 
    try{ 
        methodB(); 
    }catch(RuntimeException ex){ 
