@@ -12,5 +12,7 @@ MAVEN_HOME = D:\maven\maven\apache-maven-3.3.3
 MAVEN = %MAVEN_HOME%\bin
 
 ### 配置seting文件 ###
-> > <localRepository>D:\maven\repository</localRepository> 
+> 
+***
+<localRepository>D:\maven\repository</localRepository> 
 >
