@@ -13,4 +13,9 @@ MAVEN = %MAVEN_HOME%\bin
 
 ### 配置seting文件 ###
 `<localRepository>D:\maven\repository</localRepository> `
-
+`<mirror>
+      <id>mirrorId</id>
+      <mirrorOf>repositoryId</mirrorOf>
+      <name>Human Readable Name for this Mirror.</name>
+      <url>http://mvnrepository.com/</url>
+    </mirror> `
