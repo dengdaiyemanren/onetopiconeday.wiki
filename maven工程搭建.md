@@ -22,3 +22,4 @@ MAVEN = %MAVEN_HOME%\bin
       <url>http://maven.oschina.net/</url>
     </mirror>
 `
+### 建立父子工程 ###
