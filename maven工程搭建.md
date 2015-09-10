@@ -14,10 +14,11 @@ MAVEN = %MAVEN_HOME%\bin
 ### 配置settings.xml文件 ###
 `<localRepository>D:\maven\repository</localRepository> `
 
-`<mirror>
+`
+   <mirror>
       <id>mirrorId</id>
       <mirrorOf>repositoryId</mirrorOf>
       <name>Human Readable Name for this Mirror.</name>
-      <url>http://mvnrepository.com/</url>
-    </mirror> 
+      <url>http://maven.oschina.net/</url>
+    </mirror>
 `
