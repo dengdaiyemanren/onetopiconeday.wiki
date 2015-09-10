@@ -8,6 +8,7 @@ maven eclipse下载路径：
 ## 配置maven ##
 ### 配置环境变量 ###
 MAVEN_HOME = D:\maven\maven\apache-maven-3.3.3
+
 MAVEN = %MAVEN_HOME%\bin
 
 ### 配置seting文件 ###
