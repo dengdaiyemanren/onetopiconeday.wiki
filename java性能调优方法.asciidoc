@@ -214,6 +214,9 @@ visualvm_jdkhome="T:\tools_3rd\jdk\jdk1.6.0_75"
 4）线程信息以及堆栈信息 
 5）CPU占用信息
 
+
+http://community.jaspersoft.com/wiki/how-analyze-performance-hangs-and-high-cpu-utilization-linux
+
 == 数据库问题 ==
 ////
 1、产生的原因：
