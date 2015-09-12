@@ -381,3 +381,6 @@ public class UserDaoImpl extends HibernateDaoSupport implements UserDao {
     
 }
 ```
+
+参考URL：
+http://docs.spring.io/spring/docs/current/spring-framework-reference/html/transaction.html
