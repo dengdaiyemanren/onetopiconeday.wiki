@@ -1,8 +1,8 @@
 Welcome to the onetopiconeday wiki!
 
-'''java
+```java
 
 public interface AsyncListenableTaskExecutor extends AsyncTaskExecutor {
 }
 	
-'''
+```
