@@ -129,8 +129,8 @@ public abstract class ConcurrencyThrottleSupport implements Serializable {
 
 ### 使用示例 ###
 ```java
-          @Override
-          public void execute(Runnable task, long startTimeout) {
+         @Override
+         public void execute(Runnable task, long startTimeout) {
 		Assert.notNull(task, "Runnable must not be null");
 		if (isThrottleActive() && startTimeout > TIMEOUT_IMMEDIATE) {
 			this.concurrencyThrottle.beforeAccess();
