@@ -1,4 +1,5 @@
 ## 一个通过数目控制并发数的例子 ##
+### 定义线程限制类 ###
 ```java
 public abstract class ConcurrencyThrottleSupport implements Serializable {
 
@@ -124,4 +125,39 @@ public abstract class ConcurrencyThrottleSupport implements Serializable {
 	}
 
 }
+```
+
+### 使用示例 ###
+```java
+          @Override
+          public void execute(Runnable task, long startTimeout) {
+		Assert.notNull(task, "Runnable must not be null");
+		if (isThrottleActive() && startTimeout > TIMEOUT_IMMEDIATE) {
+			this.concurrencyThrottle.beforeAccess();
+			doExecute(new ConcurrencyThrottlingRunnable(task));
+		}
+		else {
+			doExecute(task);
+		}
+	}
+
+	private class ConcurrencyThrottlingRunnable implements Runnable {
+
+		private final Runnable target;
+
+		public ConcurrencyThrottlingRunnable(Runnable target) {
+			this.target = target;
+		}
+
+		@Override
+		public void run() {
+			try {
+				this.target.run();
+			}
+			finally {
+				concurrencyThrottle.afterAccess();
+			}
+		}
+	}
+
 ```
