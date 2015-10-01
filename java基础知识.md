@@ -12,4 +12,8 @@ http://blog.csdn.net/zzp_403184692/article/details/8184751
 http://www.cnblogs.com/dolphin0520/p/3736238.html
 
 ## transient ##
-http://blog.csdn.net/zxl315/article/details/5359151
+http://blog.csdn.net/zxl315/article/details/5359151 
+```java
+private transient Object monitor = new Object(); 
+```
+
