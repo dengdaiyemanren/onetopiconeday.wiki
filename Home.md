@@ -1,7 +1,6 @@
 Welcome to the onetopiconeday wiki!
 
-<pre>
-<code>
+'''java
 
 public interface AsyncListenableTaskExecutor extends AsyncTaskExecutor {
 
@@ -21,5 +20,4 @@ public interface AsyncListenableTaskExecutor extends AsyncTaskExecutor {
 	 * completion.
 	 * @param task the {@code Callable} to execute (never {@code null})
 	 * @return a {@code List
-</code>
-</pre>
+'''
