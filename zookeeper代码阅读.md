@@ -1,6 +1,6 @@
-== 数据结构 ==
+## 数据结构 ##
 Request.java
-----
+```java
     public final long sessionId;
 
     public final int cxid; //客户端事务ID
@@ -24,10 +24,10 @@ Request.java
     private Object owner;
     
     private KeeperException e;
-----
+```
 
 QuorumPacket类型对象：用于ZooKeeper服务器之间传递的数据包。
-----
+```
   private int type;
   private long zxid;
   private byte[] data;
@@ -43,4 +43,4 @@ Request.hdr
 Request.txn 
 在Leader.ACK中，为null 
 在Leader.COMMIT中，为null
-----
+```
