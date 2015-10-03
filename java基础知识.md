@@ -1,5 +1,10 @@
-## 按值引用的意思 ##
- 
+---
+* [按值引用](#按值引用的意思) 
+* [final](#final 的意思) 
+* [transient](#transient) 
+
+---  
+## 按值引用的意思 ##  
 参考：
 http://blog.csdn.net/zzp_403184692/article/details/8184751
 
@@ -16,4 +21,3 @@ http://blog.csdn.net/zxl315/article/details/5359151
 ```java
 private transient Object monitor = new Object(); 
 ```
-
