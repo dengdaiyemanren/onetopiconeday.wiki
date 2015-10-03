@@ -1,10 +1,10 @@
 ----
-* [按值引用](#按值引用的意思)  
-* [final](#final 的意思)  
+* [按值和按引用传递](#按值和按引用传递)  
+* [final](#final)  
 * [transient](#transient)
   
 ---
-## 按值引用的意思  ##
+## 按值和按引用传递 ##
 
 参考：
 http://blog.csdn.net/zzp_403184692/article/details/8184751
@@ -13,7 +13,7 @@ http://blog.csdn.net/zzp_403184692/article/details/8184751
 
 在Java里面只有基本类型和按照下面这种定义方式的String是按值传递，其它的都是按引用传递。就是直接使用双引号定义字符串方式：String str = Java
 
-## final 的意思 ##
+## final ##
 
 http://www.cnblogs.com/dolphin0520/p/3736238.html
 
