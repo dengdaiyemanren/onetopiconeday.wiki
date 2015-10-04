@@ -1,10 +1,15 @@
 ----
+* [eclipse调试技巧](#eclipse调试技巧)
 * [按值和按引用传递](#按值和按引用传递)  
 * [final](#final)  
 * [transient](#transient)
 * [如何判断是中文字符](#如何判断是中文字符) 
 
 ---
+## eclipse调试技巧 ##
+参考：
+http://langgufu.iteye.com/blog/1168366
+
 ## 按值和按引用传递 ##
 
 参考：
