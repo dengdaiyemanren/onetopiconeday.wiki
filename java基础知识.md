@@ -5,6 +5,7 @@
 * [transient关键字](#transient)
 * [如何判断是中文字符](#如何判断是中文字符) 
 * [assert关键字](#assert)
+
 ---
 ## eclipse调试技巧 ##
 参考：
@@ -63,6 +64,6 @@ private static boolean isChinese(char c) {
 http://lavasoft.blog.51cto.com/62575/43735/
 
 ```java
-//java -ea 遇到会推出
+//java -ea 遇到会退出
  assert false;
 ```
