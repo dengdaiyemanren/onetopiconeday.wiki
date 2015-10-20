@@ -23,3 +23,11 @@ MAVEN = %MAVEN_HOME%\bin
     </mirror>
 `
 ### 建立父子工程 ###
+
+### maven插件开发 ###
+参考文章：
+http://blog.sina.com.cn/s/blog_3e3e61fb0100k08z.html
+
+http://www.jianshu.com/p/a8f5830bbd98
+
+http://somebody-hjh.iteye.com/blog/726086
