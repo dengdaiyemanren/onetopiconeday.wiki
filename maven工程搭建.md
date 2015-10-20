@@ -31,3 +31,6 @@ http://blog.sina.com.cn/s/blog_3e3e61fb0100k08z.html
 http://www.jianshu.com/p/a8f5830bbd98
 
 http://somebody-hjh.iteye.com/blog/726086
+
+插件的运行方式为：' mvn groupID:artifactID:version:goal '
+
