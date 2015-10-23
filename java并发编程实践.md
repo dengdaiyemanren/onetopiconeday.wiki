@@ -15,3 +15,19 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 #### ConcurrentHashMap与HashMap的区别 ####
 
 #### 锁的种类 ####
+
+#### 生产者和消费者模式 ####
+阻塞队列的特点：
+1. 提供了阻塞的take和put方法，阻塞的方法，也提供了offer方法，如果不能放则会返回一个失败状态。
+2. 队列可以设置长度，也可以不设置，一般还是要设置。
+3. 很适合生生产者和消费者模式。
+包含：
+1. LinkedBlockingQueue
+2. ArrayBlockingQueue
+3. PriorityBlockingQueue
+4. SynchronousQueue
+
+
+
+
+
