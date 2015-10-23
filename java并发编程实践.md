@@ -30,10 +30,11 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 4. SynchronousQueue 
 
 二、Deque和BlockingDeque 
-特点： 
-1. Queue和BlockingQueue的扩展，是个双端队列,允许高效的移除和插入到尾和头。 
-2. 实现类有ArrayDeque 和 LinkedBlockingDeque。  
-3.  可以实现窃取对方的末队列元素，速度更快。
+
+特点：   
+1. Queue和BlockingQueue的扩展，是个双端队列,允许高效的移除和插入到尾和头。    
+2. 实现类有ArrayDeque 和 LinkedBlockingDeque。     
+3.  可以实现窃取对方的末队列元素，速度更快。   
 
 
 
