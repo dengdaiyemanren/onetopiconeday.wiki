@@ -37,7 +37,11 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 2. 实现类有ArrayDeque 和 LinkedBlockingDeque。     
 3.  可以实现窃取对方的末队列元素，速度更快。   
 
+三、恢复中断的方法
 
+````java 
+Thread.currentThread().interrupt(); 
+````
 
 
 
