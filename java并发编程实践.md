@@ -13,3 +13,5 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 
 ### 第五章(构件块) ###
 #### ConcurrentHashMap与HashMap的区别 ####
+
+#### 锁的种类 ####
