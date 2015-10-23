@@ -24,7 +24,8 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 3. 很适合生生产者和消费者模式。 
 
 包含如下队列： 
-1. LinkedBlockingQueue 
+
+1. LinkedBlockingQueue  
 2. ArrayBlockingQueue 
 3. PriorityBlockingQueue 
 4. SynchronousQueue 
