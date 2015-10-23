@@ -17,8 +17,7 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 #### 锁的种类 ####
 
 #### 生产者和消费者模式 ####
-阻塞队列的特点：
-
+一、 阻塞队列的特点： 
 1. 提供了阻塞的take和put方法，阻塞的方法，也提供了offer方法，如果不能放则会返回一个失败状态。 
 2. 队列可以设置长度，也可以不设置，一般还是要设置。 
 3. 很适合生生产者和消费者模式。 
@@ -29,6 +28,13 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 2. ArrayBlockingQueue 
 3. PriorityBlockingQueue 
 4. SynchronousQueue 
+
+二、Deque和BlockingDeque 
+特点： 
+1. Queue和BlockingQueue的扩展，是个双端队列,允许高效的移除和插入到尾和头。 
+2. 实现类有ArrayDeque 和 LinkedBlockingDeque。  
+3.  可以实现窃取对方的末队列元素，速度更快。
+
 
 
 
