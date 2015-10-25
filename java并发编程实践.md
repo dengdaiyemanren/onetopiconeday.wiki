@@ -43,6 +43,20 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 Thread.currentThread().interrupt(); 
 ````
 
+四、Synchronizer
+
+结构特性：  
+1. 他们封闭状态，而这些状态决定着线程执行到在某一点时通过还是被迫等待
+2. 他们还提供操控状态的方法，以及高效的等待Synchronizer进入到期待状态的方法。
+
+##### 封锁 #####  
+
+##### FutureTask ##### 
+
+##### 信号量 ##### 
+
+##### 关卡 ##### 
+
 
 
 
