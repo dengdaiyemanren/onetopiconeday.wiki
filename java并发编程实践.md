@@ -57,10 +57,10 @@ CountDownLatch的用法
 >countDown() 递减锁存器的计数，如果计数到达零，则释放所有等待的线程。 
 
 ####  FutureTask ####
- 
+ Preloader.java
 
 ####  信号量 ####
- 
+ BoundedHashSet.java 
 #### 关卡 ####
-
-
+闭锁等待的是某类事件，关卡是等待的线程。
+并行计算用得比较多。
