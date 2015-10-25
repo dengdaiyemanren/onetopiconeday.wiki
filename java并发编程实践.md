@@ -16,9 +16,9 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 
 ### 锁的种类 ###
 
-### 生产者和消费者模式 ###
-
-#### 阻塞队列的特点：#### 
+### 生产者和消费者模式 ###   
+   
+#### 阻塞队列的特点 #### 
 1. 提供了阻塞的take和put方法，阻塞的方法，也提供了offer方法，如果不能放则会返回一个失败状态。 
 2. 队列可以设置长度，也可以不设置，一般还是要设置。 
 3. 很适合生生产者和消费者模式。 
@@ -28,33 +28,33 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 1. LinkedBlockingQueue  
 2. ArrayBlockingQueue 
 3. PriorityBlockingQueue 
-4. SynchronousQueue 
-
+4. SynchronousQueue  
+ 
 #### Deque和BlockingDeque #### 
 
 特点：   
 1. Queue和BlockingQueue的扩展，是个双端队列,允许高效的移除和插入到尾和头。    
 2. 实现类有ArrayDeque 和 LinkedBlockingDeque。     
-3.  可以实现窃取对方的末队列元素，速度更快。   
-
+3.  可以实现窃取对方的末队列元素，速度更快。     
+ 
 ### 恢复中断的方法 ###
 
 ````java 
 Thread.currentThread().interrupt(); 
-````
+````  
 
 ### Synchronizer ### 
 
 结构特性：  
 1. 他们封闭状态，而这些状态决定着线程执行到在某一点时通过还是被迫等待
-2. 他们还提供操控状态的方法，以及高效的等待Synchronizer进入到期待状态的方法。
+2. 他们还提供操控状态的方法，以及高效的等待Synchronizer进入到期待状态的方法。  
 
 #### 封锁 ####   
-
+ 
 ####  FutureTask #### 
-
+ 
 ####  信号量 ####   
-
+ 
 #### 关卡 ####  
 
 
