@@ -1,4 +1,4 @@
-## 第三章(共享对象) ##
+## 第三章(共享对象) ## 
 参考URL：
 http://www.iteye.com/topic/366591
 
@@ -11,8 +11,8 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 ![第三章](https://github.com/dengdaiyemanren/java/blob/master/resource/picture/javathread/%E5%A4%9A%E7%BA%BF%E7%A8%8B%E6%8A%80%E6%9C%AF%E7%AC%AC%E4%B8%89%E7%AB%A0_%E5%85%B1%E4%BA%AB%E5%AF%B9%E8%B1%A1.png
 )
 
-## 第五章(构件块) ##
-### ConcurrentHashMap与HashMap的区别 ###
+## 第五章(构件块) ## 
+### ConcurrentHashMap与HashMap的区别 ### 
 
 ### 锁的种类 ###  
  
@@ -30,14 +30,14 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 3. PriorityBlockingQueue 
 4. SynchronousQueue  
  
-#### Deque和BlockingDeque #### 
+####  Deque和BlockingDeque  #### 
 
 特点：   
 1. Queue和BlockingQueue的扩展，是个双端队列,允许高效的移除和插入到尾和头。    
 2. 实现类有ArrayDeque 和 LinkedBlockingDeque。     
 3.  可以实现窃取对方的末队列元素，速度更快。     
  
-### 恢复中断的方法 ###
+### 恢复中断的方法 ### 
 
 ````java 
 Thread.currentThread().interrupt(); 
@@ -50,7 +50,7 @@ Thread.currentThread().interrupt();
 2. 他们还提供操控状态的方法，以及高效的等待Synchronizer进入到期待状态的方法。  
 
 #### 封锁 ####    
-CountDownLatch的用法
+CountDownLatch的用法 
 
 ####  FutureTask #### 
  
