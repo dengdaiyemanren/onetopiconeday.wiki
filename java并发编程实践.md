@@ -15,7 +15,7 @@ http://blog.csdn.net/dm_vincent/article/details/41407995
 ### ConcurrentHashMap与HashMap的区别 ###
 
 ### 锁的种类 ###  
-
+ 
 ### 生产者和消费者模式 ###   
    
 #### 阻塞队列的特点 #### 
@@ -49,8 +49,9 @@ Thread.currentThread().interrupt();
 1. 他们封闭状态，而这些状态决定着线程执行到在某一点时通过还是被迫等待
 2. 他们还提供操控状态的方法，以及高效的等待Synchronizer进入到期待状态的方法。  
 
-#### 封锁 ####   
- 
+#### 封锁 ####    
+CountDownLatch的用法
+
 ####  FutureTask #### 
  
 ####  信号量 ####   
