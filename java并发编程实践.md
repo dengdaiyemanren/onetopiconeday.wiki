@@ -153,3 +153,16 @@ CountDownLatch的用法
 ````
 ## task ##
 
+## 取消与关闭 ##
+### 取消 ###
+任务中断：
+Thread的interrupt处理的几个方法：
+public void interrupt() :  执行线程interrupt事件
+public boolean isInterrupted() : 检查当前线程是否处于interrupt
+public static boolean interrupted() ： check当前线程是否处于interrupt，并重置interrupt信息。类似于resetAndGet()
+
+理解为：
+1. 每个线程都有一个interrupt status标志位，用于表明当前线程是否处于中断状态
+2. 一般调用Thread.interrupt()会有两种处理方式
+遇到一个低优先级的block状态时，比如object.wait(),object.sleep(),object.join()。它会立马触发一个unblock解除阻塞，并throw一个InterruptedException。
+其他情况，Thread.interrupt()仅仅只是更新了status标志位。然后你的工作线程通过Thread.isInterrrupted()进行检查，可以做相应的处理，比如也throw InterruptedException或者是清理状态，取消task等。
