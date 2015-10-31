@@ -3,6 +3,7 @@
 * [按值和按引用传递](#按值和按引用传递)  
 * [final关键字](#final)  
 * [transient关键字](#transient)
+* [volatile关键字] (#volatile变量)
 * [如何判断是中文字符](#如何判断是中文字符) 
 * [assert关键字](#assert)
 
@@ -29,6 +30,13 @@ http://blog.csdn.net/zxl315/article/details/5359151
 ```java
 private transient Object monitor = new Object(); 
 ```
+## volatile变量 ##
+有如下特征： 
+1. 写可见性  
+2. 写操作不保证原子性 
+2.1. 写入变量时不依赖变量的当前值，或者单一线程操作 
+2.2. 不需要与其他的状态变量共同参与不变约束 
+2.3. 访问变量时，没有与其他的原因需要加锁 
 
 ## 如何判断是中文字符 ##
 参考：
