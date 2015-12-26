@@ -100,3 +100,38 @@ this = Class1
 owner = Class1$_closure1_closure2
 delegate = Class1$_closure1_closure2
 ````
+
+### 闭包实现接口 ###
+前面说了用闭包实现类，或继承其他类。现在看看怎么实现接口。
+````groovy
+interface Test
+{
+ def test()
+} 
+-----------------------
+def test = {
+ println'ok'
+} as Test
+     
+test.test()
+````
+如果接口只有一个方法需要实现，比如Comparator，Runnable等接口就可以直接实现方法后加上 as Runnable接口名就可以。
+多方法接口，groovy用Map的方法实现。
+
+````groovy
+interface MultiFuncTest
+{
+    def test1()
+    def test2(str)
+}
+ 
+------------------ 
+def impl = [test1:{println'test'},
+        test2:{str -> println str}] as MultiFuncTest
+
+impl.test1()
+impl.test2('ok')
+
+````
+### delegate委托的用法 ###
+
