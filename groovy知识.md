@@ -134,4 +134,22 @@ impl.test2('ok')
 
 ````
 ### delegate委托的用法 ###
-
+````groovy
+class Dog{
+    def play = {
+      "wang wang!"
+    }
+    def childmind = {
+        println       delegate.play();      
+    }
+}
+class Cat {
+    def play = {"mi mi !"}
+}
+def dog = new Dog()
+def cat = new Cat()
+dog.childmind()
+dog.childmind.delegate  = cat;
+dog.childmind()
+上面的例子是狗爸爸让老猫帮忙照看他的狗儿子玩游戏。
+````
