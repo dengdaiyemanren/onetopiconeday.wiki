@@ -1,3 +1,6 @@
+## 参考资源 ##
+http://blog.csdn.net/hivon/article/category/113013
+
 ## eclipse插件安装 ##
 参考URL：
 http://blog.csdn.net/haigenwong/article/details/22947075
