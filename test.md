@@ -1,9 +1,9 @@
 ````java
-package com.huawei.openas.javascript;
+package com.xxx.openas.javascript;
 
-import com.huawei.bme.commons.om.log.DebugLog;
-import com.huawei.bme.commons.om.log.LogFactory;
-import com.huawei.openas.javascript.exception.JSEngineException;
+import com.xxx.bme.commons.om.log.DebugLog;
+import com.xxx.bme.commons.om.log.LogFactory;
+import com.xxx.openas.javascript.exception.JSEngineException;
 import java.util.HashMap;
 import java.util.Map;
 
