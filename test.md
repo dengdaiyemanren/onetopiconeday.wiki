@@ -332,3 +332,123 @@ public class JSManagerImpl
   }
 }
 ````
+````java
+package com.xxx.openas.javascript;
+
+import com.xxx.bme.commons.om.log.DebugLog;
+import com.xxx.bme.commons.om.log.LogFactory;
+import com.xxx.openas.javascript.exception.JSEngineException;
+import javax.script.CompiledScript;
+import javax.script.Invocable;
+import javax.script.ScriptEngine;
+import javax.script.ScriptException;
+
+public class JSEngineImpl
+  implements JSEngine
+{
+  private static final DebugLog logger = LogFactory.getDebugLog(JSEngineImpl.class);
+  private JSManager jsManager;
+
+  public JSManager getJsManager()
+  {
+    return this.jsManager;
+  }
+
+  public void setJsManager(JSManager jsManager)
+  {
+    this.jsManager = jsManager;
+  }
+
+  public Object excuteFunction(String key, String name, Object[] params)
+    throws JSEngineException
+  {
+    logger.info("Excute Java Script function : " + name + " ,Java Script ID : " + key);
+
+    CompiledScript comScript = this.jsManager.getCompiledScript(key);
+
+    Object result = null;
+    try
+    {
+      comScript.eval();
+    }
+    catch (ScriptException e)
+    {
+      logger.error("Java Script : " + name + " eval fail , id:" + key, e);
+      throw new JSEngineException("Java Script : " + name + " eval fail , id:" + key, e);
+    }
+
+    Invocable invoEngine = getInvoEngine(comScript);
+    try
+    {
+      result = invoEngine.invokeFunction(name, params);
+    }
+    catch (ScriptException e)
+    {
+      logger.error("Invoke function:" + name + " fail, Java Script ID : " + key, e);
+      throw new JSEngineException("Invoke function:" + name + " fail, Java Script ID : " + key, e);
+    }
+    catch (NoSuchMethodException e)
+    {
+      logger.error("Invoke function:" + name + " fail, Java Script ID : " + key, e);
+      throw new JSEngineException("Invoke function:" + name + " fail, Java Script ID : " + key, e);
+    } catch (Throwable t) {
+      logger.error("Invoke function:" + name + " fail, Java Script ID : " + key, t);
+    }
+
+    return result;
+  }
+
+  public Object excuteStoreScript(String key)
+    throws JSEngineException
+  {
+    logger.info("Excute Java Script  and Java Script ID : " + key);
+
+    CompiledScript comScript = this.jsManager.getCompiledScript(key);
+
+    Object result = null;
+    try
+    {
+      result = comScript.eval();
+    }
+    catch (ScriptException e)
+    {
+      logger.error("Excute store script fail, ID : " + key, e);
+      throw new JSEngineException("Excute store script fail:", e);
+    }
+
+    return result;
+  }
+
+  public Object excuteScript(String script)
+    throws JSEngineException
+  {
+    logger.info("Excute specify Java Script");
+
+    Object result = null;
+
+    JSManagerImpl jsManagerImpl = (JSManagerImpl)this.jsManager;
+
+    ScriptEngine engin = jsManagerImpl.getEngine();
+    try
+    {
+      result = engin.eval(script);
+    }
+    catch (ScriptException e)
+    {
+      logger.error("Excute point script fail", e);
+      throw new JSEngineException("Excute point script fail:", e);
+    }
+
+    return result;
+  }
+
+  private Invocable getInvoEngine(CompiledScript script)
+  {
+    ScriptEngine engine = script.getEngine();
+
+    Invocable invoEngine = (Invocable)engine;
+
+    return invoEngine;
+  }
+}
+````
