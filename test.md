@@ -452,3 +452,166 @@ public class JSEngineImpl
   }
 }
 ````
+````java
+package com.huawei.openas.javascript;
+
+import com.huawei.bme.commons.om.log.DebugLog;
+import com.huawei.bme.commons.om.log.LogFactory;
+import com.huawei.openas.javascript.exception.JSEngineException;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileReader;
+import java.net.URL;
+import java.security.CodeSource;
+import java.security.ProtectionDomain;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class DefaultProvider
+  implements JSProvider
+{
+  private static final DebugLog logger = LogFactory.getDebugLog(DefaultProvider.class);
+
+  private String separator = System.getProperty("file.separator");
+
+  public Object load(String key)
+  {
+    String specifyFile = null;
+
+    String path = getDepositoryPath();
+
+    logger.info("Now get Java Script path:" + path);
+
+    List jsFiles = find(path, "js");
+
+    for (String file : jsFiles)
+    {
+      String fileName = file.substring(file.lastIndexOf(this.separator) + 1, file.length());
+
+      if (fileName.equals(key))
+      {
+        specifyFile = file;
+        break;
+      }
+    }
+
+    if (specifyFile != null)
+    {
+      FileReader fr;
+      try {
+        fr = new FileReader(specifyFile);
+      }
+      catch (FileNotFoundException e)
+      {
+        logger.error("File:" + specifyFile + " now found when load script to FileReader,", e);
+        throw new JSEngineException("File:" + specifyFile + " now found when load script to FileReader,", e);
+      }
+
+      return fr;
+    }
+
+    return null;
+  }
+
+  public Map<String, Object> loadAll()
+  {
+    Map jsMap = new HashMap();
+
+    String path = getDepositoryPath();
+
+    logger.info("Now get Java Script path:" + path);
+
+    List jsFiles = find(path, "js");
+
+    for (String file : jsFiles)
+    {
+      String fileName = file.substring(file.lastIndexOf(this.separator) + 1, file.length());
+      FileReader fr;
+      try
+      {
+        fr = new FileReader(file);
+      }
+      catch (FileNotFoundException e)
+      {
+        logger.error("File:" + fileName + " now found when load script to FileReader,", e);
+        throw new JSEngineException("File:" + fileName + " now found when load script to FileReader,", e);
+      }
+
+      jsMap.put(fileName, fr);
+    }
+
+    return jsMap;
+  }
+
+  private String getDepositoryPath()
+  {
+    String jsPath = "";
+
+    DefaultProvider provider = new DefaultProvider();
+
+    String path = provider.getClass().getProtectionDomain().getCodeSource().getLocation().getPath();
+
+    int lastSplit = path.lastIndexOf(47);
+
+    jsPath = path.substring(0, lastSplit);
+
+    return jsPath;
+  }
+
+  private List<String> find(String dir, String suffix)
+  {
+    List list = new ArrayList();
+    try
+    {
+      File file = new File(dir);
+      if ((file.exists()) && (file.isDirectory()))
+      {
+        findAllFile(file, suffix, list);
+      }
+      else
+      {
+        logger.error("param \"dir\" must be an existing directory .dir = " + dir);
+
+        throw new IllegalArgumentException("param \"dir\" must be an existing directory .dir = " + dir);
+      }
+
+    }
+    catch (Exception e)
+    {
+      e.printStackTrace();
+    }
+    return list;
+  }
+
+  private void findAllFile(File dirFile, String suffix, List<String> list)
+  {
+    if ((dirFile.exists()) && (dirFile.isDirectory()))
+    {
+      File[] subFiles = dirFile.listFiles();
+      for (File subFile : subFiles)
+      {
+        if (subFile.isDirectory())
+        {
+          findAllFile(subFile, suffix, list);
+        }
+        else
+        {
+          String path = subFile.getAbsolutePath();
+          if (!path.endsWith(suffix))
+            continue;
+          list.add(path);
+        }
+      }
+
+    }
+    else
+    {
+      logger.error("param \"dir\" must be an existing directory .dir = " + dirFile.getAbsolutePath());
+
+      throw new IllegalArgumentException("param \"dir\" must be an existing directory .dir = " + dirFile.getAbsolutePath());
+    }
+  }
+}
+````
