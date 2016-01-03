@@ -80,3 +80,255 @@ public class JSEngineFactory
   }
 }
 ````
+````java
+package com.huawei.openas.javascript;
+
+import com.huawei.bme.commons.om.log.DebugLog;
+import com.huawei.bme.commons.om.log.LogFactory;
+import com.huawei.openas.javascript.exception.JSEngineException;
+import java.io.Reader;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
+import javax.script.Compilable;
+import javax.script.CompiledScript;
+import javax.script.ScriptEngine;
+import javax.script.ScriptEngineManager;
+import javax.script.ScriptException;
+
+public class JSManagerImpl
+  implements JSManager
+{
+  private static final DebugLog logger = LogFactory.getDebugLog(JSManagerImpl.class);
+
+  private Map<String, JSProvider> providerMap = new HashMap();
+
+  private Map<String, CompiledScript> compliedMap = new HashMap();
+  private ScriptEngine engine;
+
+  public ScriptEngine getEngine()
+  {
+    return this.engine;
+  }
+
+  public void setEngine(ScriptEngine engine)
+  {
+    this.engine = engine;
+  }
+
+  public void init()
+  {
+    ScriptEngineManager manager = new ScriptEngineManager();
+
+    this.engine = manager.getEngineByName("JavaScript");
+
+    logger.info("JS manager init successful");
+  }
+
+  public CompiledScript getCompiledScript(String key)
+    throws JSEngineException
+  {
+    CompiledScript script = null;
+
+    if (this.compliedMap.containsKey(key))
+    {
+      logger.info("Script with id : " + key + " existed in cache,and will return from cache");
+      script = (CompiledScript)this.compliedMap.get(key);
+      return script;
+    }
+
+    logger.info("Script with id : " + key + " not existed in cache,and will load by providers");
+    Object jsFile = getJSFromProviermap(key);
+
+    if (jsFile != null)
+    {
+      logger.info("Script with id : " + key + " got from providers");
+      try
+      {
+        script = complieScript(jsFile);
+      }
+      catch (Exception e)
+      {
+        logger.info("Complie script failure,id:" + key, e);
+
+        throw new JSEngineException("Complie script failure,id:" + key, e);
+      }
+
+      logger.info("Script with id : " + key + " complie successful and will put to cache");
+      this.compliedMap.put(key, script);
+
+      return script;
+    }
+
+    logger.error("No file in cache or depository");
+    throw new JSEngineException("No file in cache or depository ");
+  }
+
+  public Map<String, Object> getProviderScripts(String providerKey)
+  {
+    JSProvider jsProvider = (JSProvider)this.providerMap.get(providerKey);
+
+    Map scriptsMap = jsProvider.loadAll();
+
+    return scriptsMap;
+  }
+
+  public Object get(String jsID)
+  {
+    Object jsFile = getJSFromProviermap(jsID);
+
+    if (jsFile != null) {
+      return jsFile;
+    }
+    logger.error("JS file, ID:" + jsID + " not found");
+
+    throw new JSEngineException("JS file, ID:" + jsID + " not found");
+  }
+
+  public void put(String key, String Object)
+  {
+    CompiledScript complieScript = complieScript(Object);
+
+    if (this.compliedMap.containsKey(key)) {
+      logger.info("Script with ID : " + key + " has exist in cache, and will overload to cache");
+    }
+
+    logger.info("Now to put script with ID : " + key + " into cache");
+
+    this.compliedMap.put(key, complieScript);
+  }
+
+  public boolean refresh(String key)
+    throws JSEngineException
+  {
+    logger.info("Refresh script with ID : " + key);
+
+    Object jsFile = getJSFromProviermap(key);
+
+    if (jsFile != null)
+    {
+      if (!this.compliedMap.containsKey(key))
+      {
+        logger.info("Script with ID : " + key + " is not in cache,and refresh action will put it to cache");
+      }
+
+      CompiledScript complieScript = complieScript(jsFile);
+
+      logger.info("Script with ID : " + key + " refresh to cache");
+      this.compliedMap.put(key, complieScript);
+
+      return true;
+    }
+
+    logger.info("No file in depository, can not refresh");
+    throw new JSEngineException("No file in depository, can not refresh");
+  }
+
+  public JSProvider getJsProvider(String key)
+  {
+    if (this.providerMap.containsKey(key))
+    {
+      return (JSProvider)this.providerMap.get(key);
+    }
+
+    logger.error("No provider with id:" + key + " exist in providerMap");
+
+    throw new JSEngineException("No provider with id:" + key + " exist in providerMap");
+  }
+
+  public void setJsProvider(Map<String, JSProvider> jsProviderMap)
+  {
+    if (!jsProviderMap.isEmpty())
+    {
+      this.providerMap.putAll(jsProviderMap);
+    }
+  }
+
+  private CompiledScript complieScript(Object js)
+  {
+    Compilable comEngine = (Compilable)this.engine;
+
+    if ((js instanceof Reader))
+    {
+      Reader jsReaderPattern = (Reader)js;
+      try
+      {
+        return comEngine.compile(jsReaderPattern);
+      }
+      catch (ScriptException e)
+      {
+        logger.error("Complie script with type reader failure", e);
+        throw new JSEngineException("Complie script with type reader failure", e);
+      }
+    }
+
+    if ((js instanceof String))
+    {
+      String jsStringPattern = (String)js;
+      try
+      {
+        return comEngine.compile(jsStringPattern);
+      }
+      catch (ScriptException e)
+      {
+        logger.error("Complie script with type string failure", e);
+        throw new JSEngineException("Complie script with type string failure", e);
+      }
+
+    }
+
+    logger.error("Engin do not support this type JS content, support type: String or Reader");
+    throw new JSEngineException("Engin do not support this type JS content, support type: String or Reader");
+  }
+
+  private void loadAllProvider()
+  {
+    Set providerKeySet = this.providerMap.keySet();
+
+    for (String providerKey : providerKeySet)
+    {
+      loadSpecifyProvider((JSProvider)this.providerMap.get(providerKey));
+    }
+  }
+
+  private void loadSpecifyProvider(JSProvider provider)
+  {
+    Map jsMap = provider.loadAll();
+
+    Set keySet = jsMap.keySet();
+    try
+    {
+      for (String key : keySet)
+      {
+        Object js = jsMap.get(key);
+
+        CompiledScript comScript = complieScript(js);
+
+        this.compliedMap.put(key, comScript);
+      }
+    }
+    catch (Exception e)
+    {
+      logger.error("Error when jsmanager complie javascript:", e);
+      throw new JSEngineException("Error when jsmanager complie javascript:", e);
+    }
+  }
+
+  private Object getJSFromProviermap(String key)
+  {
+    Object jsFile = null;
+
+    Set providerKeySet = this.providerMap.keySet();
+
+    for (String providerKey : providerKeySet)
+    {
+      jsFile = ((JSProvider)this.providerMap.get(providerKey)).load(key);
+
+      if (jsFile != null) {
+        break;
+      }
+    }
+    return jsFile;
+  }
+}
+````
