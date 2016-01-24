@@ -39,7 +39,7 @@ Groovy语言中闭包（closure）是一个非常重要的概念，而且深入�
 > closure.call("world!")                    
 
 把闭包当作变量返回的例子：
-````groovy
+```groovy
 def localMethod() {
   def localVariable = new java.util.Date()
   return { println localVariable }
@@ -50,7 +50,7 @@ def clos = localMethod()
 println "Executing the closure:"
 clos() 
 
-````
+```
 
 ### Groovy闭包中几个隐含变量 ###
 >it：默认的参数名，调用是如果没有传参数，it为null    
